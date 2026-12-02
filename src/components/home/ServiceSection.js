@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import BookingCalendarModal from "../consultation/BookingCalendarModal";
 
 const BRAND_GOLD = "#F5A623";
 
@@ -83,15 +87,15 @@ function GoldDiamond({ className = "" }) {
 function ArrowIcon({ className = "" }) {
   return (
     <svg
-      viewBox="0 0 36 24"
+      viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
       className={className}
     >
       <path
-        d="M1 12H32M22 2L32 12L22 22"
+        d="M5 12H19M13 6L19 12L13 18"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -182,7 +186,7 @@ function SolutionCard({ solution }) {
           </span>
 
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--brand-gold)]/60 transition-all duration-300 group-hover:border-[var(--brand-gold)] group-hover:bg-[var(--brand-gold)] group-hover:text-[#071426]">
-            <ArrowIcon className="h-4 w-5 text-[var(--brand-gold)] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-[#071426]" />
+            <ArrowIcon className="h-4 w-4 text-[var(--brand-gold)] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-[#071426]" />
           </span>
         </div>
       </div>
@@ -236,7 +240,7 @@ function EmergingSolutionCard({ solution }) {
       </div>
 
       {/* Arrow */}
-      <ArrowIcon className="hidden h-6 w-7 shrink-0 text-[var(--brand-gold)] transition-transform duration-300 group-hover:translate-x-2 sm:block" />
+      <ArrowIcon className="hidden h-6 w-6 shrink-0 text-[var(--brand-gold)] transition-transform duration-300 group-hover:translate-x-1.5 sm:block" />
     </Link>
   );
 }
@@ -246,6 +250,12 @@ function EmergingSolutionCard({ solution }) {
 ========================================================= */
 
 export default function ServiceSection() {
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+
+  const closeBookingModal = () => {
+    setIsBookingModalOpen(false);
+  };
+
   return (
     <section
       id="services"
@@ -387,16 +397,23 @@ export default function ServiceSection() {
             </div>
 
             {/* CTA */}
-            <Link
-              href="/schedule-consultation"
-              className="cta-button group inline-flex min-h-[54px] w-full shrink-0 items-center justify-center gap-5 rounded-sm bg-[var(--brand-gold)] px-7 py-4 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-[#071426] transition-all duration-300 hover:bg-white sm:w-fit sm:px-9 sm:text-xs lg:min-w-[285px]"
+            <button
+              type="button"
+              onClick={() => setIsBookingModalOpen(true)}
+              className="cta-button group inline-flex min-h-[54px] w-full shrink-0 cursor-pointer items-center justify-center gap-5 rounded-sm bg-[var(--brand-gold)] px-7 py-4 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-[#071426] transition-all duration-300 hover:bg-white sm:w-fit sm:px-9 sm:text-xs lg:min-w-[285px]"
             >
               Schedule a Consultation
-              <ArrowIcon className="h-5 w-7 transition-transform duration-300 group-hover:translate-x-2" />
-            </Link>
+              <ArrowIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Separate reusable calendar modal */}
+      <BookingCalendarModal
+        isOpen={isBookingModalOpen}
+        onClose={closeBookingModal}
+      />
     </section>
   );
 }
