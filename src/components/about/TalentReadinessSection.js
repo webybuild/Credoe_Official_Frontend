@@ -165,7 +165,7 @@ export default function TalentReadinessSection() {
 
       <div className="relative mx-auto max-w-[1600px]">
         {/* Section introduction */}
-        <div className="max-w-[1100px]">
+        <div className="grid grid-cols-1 items-end gap-7 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_400px]">
           {/* Introduction content */}
           <div>
             <div className="mb-5 flex items-center gap-4">
@@ -180,17 +180,12 @@ export default function TalentReadinessSection() {
             </div>
 
             {/* Heading */}
-            <h2 className="font-serif text-[36px] font-bold leading-[1.1] tracking-[-1px] text-[#091B32] sm:text-[44px] sm:tracking-[-1.3px] lg:text-[48px] xl:text-[54px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#091B32] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               The Talent Readiness
               <span className="block">
                 Assessment<sup className="text-[0.48em]">TM</sup> Framework.
               </span>
             </h2>
-
-            {/* Subheading */}
-            <p className="mt-4 text-[10px] font-semibold uppercase leading-[1.7] tracking-[0.14em] text-[#89909E] sm:text-[11px] sm:tracking-[0.18em] lg:text-[12px]">
-              Five Critical Pillars of Organizational Readiness
-            </p>
 
             {/* Description */}
             <p className="mt-5 max-w-[900px] text-[14px] leading-[1.75] text-[#626B7A] sm:text-[15px] lg:text-[16px]">
@@ -200,6 +195,26 @@ export default function TalentReadinessSection() {
               organization is positioned to attract, integrate, and support
               high-impact talent.
             </p>
+          </div>
+
+          {/* Supporting title panel */}
+          <div className="relative overflow-hidden border-l-2 border-[#E2A32F] bg-[#FAFAF9] px-6 py-6 sm:px-7 sm:py-7 lg:mb-1">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-14 h-36 w-36 rounded-full border border-[#E2A32F]/15"
+            />
+
+            <div className="relative">
+              <span className="mb-4 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#89909E] sm:text-[11px]">
+                The Framework
+              </span>
+
+              <p className="max-w-[300px] font-heading text-[17px] font-semibold leading-[1.5] tracking-[-0.02em] text-[#091B32] sm:text-[19px]">
+                Five Critical Pillars of Organizational Readiness
+              </p>
+
+              <span className="mt-5 block h-[3px] w-10 rounded-full bg-[#E2A32F]" />
+            </div>
           </div>
         </div>
 

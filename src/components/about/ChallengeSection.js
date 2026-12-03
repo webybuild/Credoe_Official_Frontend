@@ -136,11 +136,10 @@ export default function ChallengeSection() {
               </span>
             </div>
 
-            <h2 className="font-serif text-[36px] font-bold leading-[1.1] tracking-[-1px] text-[#091B32] sm:text-[46px] sm:tracking-[-1.5px] lg:text-[54px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               Why Most Executive Hires{" "}
               <span className="text-[#F5A623]">Struggle.</span>
             </h2>
-
             <p className="mt-4 max-w-[850px] text-[14px] leading-[1.75] text-[#27364B] sm:text-[15px] lg:text-[16px]">
               Even the most qualified candidates can fail if the environment
               isn&apos;t primed for their success.

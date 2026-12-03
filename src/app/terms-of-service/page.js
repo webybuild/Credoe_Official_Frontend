@@ -221,13 +221,13 @@ export default function TermsPage() {
           <div className="grid items-center gap-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
             {/* Left content */}
             <div>
-              <div className="mb-5 flex items-center gap-4">
+              {/* <div className="mb-5 flex items-center gap-4">
                 <span className="h-px w-12 bg-[#F5A623]" />
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#F5A623]">
                   Legal Information
                 </span>
-              </div>
+              </div> */}
 
               <h1 className="font-heading text-[43px] font-medium leading-[1.08] tracking-[-0.025em] text-white sm:text-[60px] lg:text-[68px]">
                 Terms of

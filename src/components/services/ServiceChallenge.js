@@ -1185,7 +1185,7 @@ export default function ServiceChallenge({
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
-            <h2 className="max-w-[780px] font-heading text-[39px] font-medium leading-[1.08] tracking-[-0.04em] sm:text-[52px] lg:text-[64px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               {title}
               <span className="mt-1 block" style={{ color: GOLD }}>
                 {highlight}

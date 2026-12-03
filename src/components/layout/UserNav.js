@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaArrowRight } from "react-icons/fa";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 import Image from "next/image";
 
@@ -46,6 +45,25 @@ const services = [
     path: "/services/executive-talent-mapping",
   },
 ];
+
+function CalendarIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-[18px] w-[18px]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="5" width="17" height="16" rx="2" />
+      <path d="M7.5 3.5V7M16.5 3.5V7M3.5 9.5H20.5" />
+      <path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01" />
+    </svg>
+  );
+}
 
 export default function UserNav() {
   const pathname = usePathname();
@@ -333,13 +351,23 @@ export default function UserNav() {
                             </span>
                           </span>
 
-                          <FaArrowRight
+                          <svg
+                            viewBox="0 0 24 24"
                             className={`h-3 w-3 shrink-0 transition-all duration-200 ${
                               active
                                 ? "translate-x-0 text-[#F5A623]"
                                 : "-translate-x-2 text-white/30 opacity-0 group-hover/item:translate-x-0 group-hover/item:text-[#F5A623] group-hover/item:opacity-100"
                             }`}
-                          />
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                          </svg>
                         </Link>
                       );
                     })}
@@ -389,12 +417,15 @@ export default function UserNav() {
           {/* Desktop CTA */}
           <Link
             href="/schedule-consultation"
-            className={`cta-button group ml-3 inline-flex items-center justify-center gap-3 rounded-md bg-[#F5A623] text-[12px] font-bold tracking-[0.08em] text-black transition-all duration-300 hover:bg-white ${
+            className={`ml-3 inline-flex cursor-pointer items-center justify-center gap-3 rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] text-[12px] font-bold tracking-[0.08em] text-[#071426] shadow-[0_8px_28px_rgba(245,166,35,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] transition-colors duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071020] ${
               isScrolled ? "min-h-[42px] px-5" : "min-h-[50px] px-6"
             }`}
           >
-            SCHEDULE A CONSULTATION
-            <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="whitespace-nowrap">SCHEDULE A CONSULTATION</span>
+
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#071426]/20 bg-[#071426]/[0.06]">
+              <CalendarIcon />
+            </span>
           </Link>
         </div>
 
@@ -437,7 +468,19 @@ export default function UserNav() {
               >
                 {item.title}
 
-                <FaArrowRight className="-rotate-45 text-white/50" />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="-rotate-45 h-4 w-4 text-white/50"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </Link>
             );
           })}
@@ -529,7 +572,19 @@ export default function UserNav() {
               >
                 {item.title}
 
-                <FaArrowRight className="-rotate-45 text-white/50" />
+                <svg
+                  viewBox="0 0 24 24"
+                  className="-rotate-45 h-4 w-4 text-white/50"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </Link>
             );
           })}
@@ -538,10 +593,13 @@ export default function UserNav() {
           <Link
             href="/schedule-consultation"
             onClick={closeMenu}
-            className="cta-button group mt-6 flex min-h-[50px] items-center justify-center gap-3 rounded-md bg-[#F5A623] px-6 text-[12px] font-bold tracking-[0.08em] text-black transition-colors hover:bg-white"
+            className="mt-6 inline-flex min-h-[54px] cursor-pointer items-center justify-center gap-4 rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] px-6 text-[11px] font-bold tracking-[0.12em] text-[#071426] shadow-[0_8px_28px_rgba(245,166,35,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] transition-colors duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071020]"
           >
-            SCHEDULE A CONSULTATION
-            <FaArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
+            <span className="whitespace-nowrap">SCHEDULE A CONSULTATION</span>
+
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#071426]/20 bg-[#071426]/[0.06]">
+              <CalendarIcon />
+            </span>
           </Link>
         </div>
       </div>

@@ -6,7 +6,7 @@ function DiamondMarker() {
   return (
     <span
       aria-hidden="true"
-      className="relative top-[-1px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-[#F5A623] shadow-[0_0_10px_rgba(245,166,35,0.25)]"
+      className="relative top-[-1px] h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-[#F5A623] shadow-[0_0_10px_rgba(245,166,35,0.3)]"
     />
   );
 }
@@ -15,7 +15,7 @@ function ArrowRight() {
   return (
     <svg
       viewBox="0 0 24 24"
-      className="h-6 w-6 sm:h-7 sm:w-7"
+      className="h-[19px] w-[19px]"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.7"
@@ -31,108 +31,95 @@ function ArrowRight() {
 
 export default function ContactCTASection() {
   return (
-    <section className="bg-white px-4 py-10 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[12px] bg-[#020D19] text-white shadow-[0_8px_24px_rgba(2,13,25,0.14)] sm:rounded-[14px]">
-        {/* Navy background and warm gold glow */}
+    <section className="bg-white px-4 py-9 sm:px-8 sm:py-14 lg:px-12 lg:py-16">
+      <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-[12px] border border-[#13243A]/10 bg-[#020D19] text-white shadow-[0_14px_40px_rgba(2,13,25,0.12)] sm:rounded-[14px]">
+        {/* Background atmosphere */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 100% 52%, rgba(245,166,35,0.20) 0%, rgba(2,13,25,0) 26%), linear-gradient(110deg, #020D19 0%, #03101F 60%, #080F19 100%)",
+              "radial-gradient(ellipse at 88% 50%, rgba(245,166,35,0.13) 0%, rgba(2,13,25,0) 38%), linear-gradient(110deg, #020D19 0%, #07182A 100%)",
           }}
         />
 
-        {/* Decorative concentric rings */}
+        {/* Decorative rings */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[145px] top-[43%] h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-[#F5A623]/10 sm:-right-[180px] sm:top-1/2 sm:h-[550px] sm:w-[550px] sm:border-[#F5A623]/15 lg:-right-[120px] lg:h-[640px] lg:w-[640px]"
+          className="pointer-events-none absolute -right-[190px] top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full border border-[#F5A623]/[0.10] transition-transform duration-[1200ms] ease-out group-hover:scale-105 sm:-right-[130px] sm:h-[540px] sm:w-[540px] lg:h-[610px] lg:w-[610px]"
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[115px] top-[43%] h-[250px] w-[250px] -translate-y-1/2 rounded-full border border-[#F5A623]/15 sm:-right-[125px] sm:top-1/2 sm:h-[450px] sm:w-[450px] sm:border-[#F5A623]/25 lg:-right-[60px] lg:h-[520px] lg:w-[520px]"
+          className="pointer-events-none absolute -right-[125px] top-1/2 h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-[#F5A623]/[0.13] sm:-right-[65px] sm:h-[420px] sm:w-[420px] lg:h-[480px] lg:w-[480px]"
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[85px] top-[43%] h-[190px] w-[190px] -translate-y-1/2 rounded-full border border-[#F5A623]/15 sm:-right-[70px] sm:top-1/2 sm:h-[350px] sm:w-[350px] sm:border-[#F5A623]/25 lg:right-0 lg:h-[400px] lg:w-[400px]"
+          className="pointer-events-none absolute -right-[65px] top-1/2 h-[200px] w-[200px] -translate-y-1/2 rounded-full border border-[#F5A623]/[0.16] sm:right-0 sm:h-[300px] sm:w-[300px] lg:right-[15px] lg:h-[340px] lg:w-[340px]"
         />
 
+        {/* Soft gold light */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[55px] top-[43%] h-[130px] w-[130px] -translate-y-1/2 rounded-full border border-[#F5A623]/15 sm:-right-[20px] sm:top-1/2 sm:h-[250px] sm:w-[250px] sm:border-[#F5A623]/20 lg:right-[40px] lg:h-[290px] lg:w-[290px]"
-        />
-
-        {/* Small gold light in the rings */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[11%] top-[43%] z-10 h-[6px] w-[6px] -translate-y-1/2 rounded-full bg-[#F5A623] shadow-[0_0_12px_4px_rgba(245,166,35,0.28)] sm:right-[9.8%] sm:top-1/2 sm:h-[8px] sm:w-[8px]"
+          className="pointer-events-none absolute right-[13%] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-[#F5A623] shadow-[0_0_18px_6px_rgba(245,166,35,0.28)]"
         />
 
         {/* Main content */}
-        <div className="relative z-10 grid grid-cols-1 items-center gap-7 px-5 py-8 sm:min-h-[340px] sm:gap-10 sm:px-10 sm:py-12 lg:min-h-[408px] lg:grid-cols-[1.05fr_1fr] lg:gap-0 lg:px-16 lg:py-14 xl:px-24">
-          {/* Left text */}
-          <div className="relative z-10 max-w-[600px]">
-            {/* Eyebrow */}
+        <div className="relative z-10 grid items-center gap-8 px-6 py-9 sm:px-10 sm:py-11 lg:grid-cols-[1.1fr_0.9fr] lg:gap-0 lg:px-14 lg:py-12 xl:px-[76px]">
+          {/* Left content */}
+          <div className="relative z-10 max-w-[620px]">
             <div className="flex items-center gap-3">
               <DiamondMarker />
 
               <p
-                className="font-[var(--font-body)] text-[11px] font-semibold uppercase leading-none tracking-[0.2em] sm:text-xs"
+                className="font-[var(--font-body)] text-[10px] font-semibold uppercase leading-none tracking-[0.2em] sm:text-[11px]"
                 style={{ color: GOLD }}
               >
                 Ready to Get Started?
               </p>
             </div>
 
-            {/* Responsive heading */}
-            <h2 className="mt-5 max-w-full font-heading text-[31px] font-medium leading-[1.12] tracking-[-0.035em] text-white sm:mt-5 sm:text-[46px] lg:text-[50px] xl:text-[54px]">
-              {/* Mobile heading */}
-              <span className="block sm:hidden">
-                Let’s Build a
-                <br />
-                Stronger Future
-                <br />
-                <span style={{ color: GOLD }}>Together.</span>
-              </span>
-
-              {/* Desktop heading */}
-              <span className="hidden sm:block">
-                <span>Let’s Build a Stronger</span>
-                <br />
-                <span>
-                  Future <span style={{ color: GOLD }}>Together.</span>
-                </span>
-              </span>
+            <h2 className="mt-5 font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-white sm:text-[46px] lg:text-[50px] xl:text-[54px]">
+              Let’s Build a Stronger
+              <br className="hidden sm:block" />
+              <span className="sm:hidden"> </span>
+              Future <span className="text-[#F5A623]">Together.</span>
             </h2>
 
-            {/* Description */}
-            <p className="mt-5 max-w-[470px] text-[13px] leading-[1.8] text-white/85 sm:mt-6 sm:max-w-[570px] sm:text-[16px] sm:leading-[1.8] md:text-[18px]">
+            <p className="mt-4 max-w-[510px] font-[var(--font-body)] text-[13px] leading-[1.8] text-white/65 sm:mt-5 sm:text-[14px] lg:text-[15px]">
               Partner with Credoe Talent Solutions and turn your talent strategy
               into a competitive advantage.
             </p>
           </div>
 
-          {/* Divider and contact link */}
-          <div className="relative z-10 flex min-h-0 items-center border-t border-white/15 pt-6 sm:min-h-[150px] sm:pt-8 lg:min-h-[240px] lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 xl:pl-[72px]">
-            <a
-              href="/contact"
-              className="group inline-flex items-center gap-4 rounded-full py-2 pr-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-4 focus-visible:ring-offset-[#020D19] sm:gap-6"
-              aria-label="Contact Credoe Talent Solutions"
-            >
-              {/* Arrow circle */}
-              <span className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full border border-[#F5A623] text-[#F5A623] transition-all duration-300 group-hover:bg-[#F5A623] group-hover:text-[#020D19] sm:h-[66px] sm:w-[66px] lg:h-[74px] lg:w-[74px]">
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  <ArrowRight />
-                </span>
-              </span>
+          {/* Compact CTA area */}
+          <div className="relative z-10 flex items-center border-t border-white/[0.12] pt-6 sm:pt-7 lg:min-h-[170px] lg:justify-center lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0 xl:pl-14">
+            <div className="flex flex-col items-start gap-4">
+              <p className="text-[9px] font-medium uppercase tracking-[0.19em] text-white/40">
+                Start a Conversation
+              </p>
 
-              {/* CTA text */}
-              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-300 group-hover:text-[#F5A623] sm:text-[16px] lg:text-[18px]">
-                Let’s Connect
-              </span>
-            </a>
+              <a
+                href="/contact"
+                aria-label="Contact Credoe Talent Solutions"
+                className="group inline-flex min-h-[54px] cursor-pointer items-center gap-4 rounded-full border border-[#F5A623]/55 bg-[#F5A623]/[0.08] py-1.5 pl-5 pr-2 text-white shadow-[0_5px_22px_rgba(0,0,0,0.12)] transition-all duration-300 hover:border-[#F5A623] hover:bg-[#F5A623]/[0.16] hover:shadow-[0_8px_30px_rgba(245,166,35,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-4 focus-visible:ring-offset-[#020D19]"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-[0.12em] sm:text-[12px]">
+                  Let’s Connect
+                </span>
+
+                <span className="flex h-[39px] w-[39px] shrink-0 items-center justify-center rounded-full bg-[#F5A623] text-[#071426] shadow-[0_3px_12px_rgba(245,166,35,0.2)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(245,166,35,0.32)]">
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight />
+                  </span>
+                </span>
+              </a>
+
+              <p className="text-[10px] tracking-wide text-white/40">
+                Let’s discuss what your organization needs next.
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -285,7 +285,7 @@ export default function ServiceSection() {
               </span>
             </div>
 
-            <h2 className="max-w-[760px] font-heading text-[36px] font-medium leading-[1.17] tracking-[-0.025em] text-[#071426] sm:text-[46px] lg:text-[50px] xl:text-[55px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               Strategic Talent Solutions.
               <br />
               Measurable{" "}
@@ -400,10 +400,26 @@ export default function ServiceSection() {
             <button
               type="button"
               onClick={() => setIsBookingModalOpen(true)}
-              className="cta-button group inline-flex min-h-[54px] w-full shrink-0 cursor-pointer items-center justify-center gap-5 rounded-sm bg-[var(--brand-gold)] px-7 py-4 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-[#071426] transition-all duration-300 hover:bg-white sm:w-fit sm:px-9 sm:text-xs lg:min-w-[285px]"
+              className="group relative inline-flex min-h-[54px] w-full shrink-0 cursor-pointer items-center justify-center gap-4 overflow-hidden rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] px-6 text-[11px] font-bold uppercase tracking-[0.12em] text-[#071426] shadow-[0_8px_28px_rgba(245,166,35,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] hover:shadow-[0_12px_34px_rgba(245,166,35,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071020] sm:w-fit sm:min-w-[285px]"
             >
-              Schedule a Consultation
-              <ArrowIcon className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              <span className="whitespace-nowrap">Schedule a Consultation</span>
+
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#071426]/20 bg-[#071426]/[0.06] transition-colors duration-300 group-hover:bg-[#071426]/10">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-[18px] w-[18px]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="5" width="17" height="16" rx="2" />
+                  <path d="M7.5 3.5V7M16.5 3.5V7M3.5 9.5H20.5" />
+                  <path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01" />
+                </svg>
+              </span>
             </button>
           </div>
         </div>

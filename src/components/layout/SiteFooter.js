@@ -18,7 +18,6 @@ const quickLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-// Keep this list static so the server and client render identical links.
 const socialLinks = [
   {
     type: "linkedin",
@@ -290,7 +289,7 @@ export default function SiteFooter() {
                 <span className="shrink-0 text-[#F5A623]">
                   <FooterIcon type="phone" />
                 </span>
-                <span>(678) 866-0962</span>
+                <span>+1 (678) 866-0962</span>
               </a>
 
               <a
@@ -357,36 +356,66 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom legal bar */}
-        <div className="mt-9 border-t border-white/10 pt-5 sm:mt-14 sm:pt-8 lg:mt-14">
-          <div className="flex flex-col gap-4 text-[12px] text-white/75 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:text-[14px] sm:text-white/90">
+        {/* Bottom legal and attribution row */}
+        <div className="mt-9 pt-5 sm:mt-14 sm:pt-8 lg:mt-14">
+          <div className="flex flex-col gap-5 text-[12px] text-white/75 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-[14px] sm:text-white/90">
             <p>© 2026 Credoe Talent Solutions. All rights reserved.</p>
 
-            <div className="flex flex-wrap items-center gap-4 sm:gap-8">
-              <a
-                href="/privacy-policy"
-                className="transition-colors hover:text-[#F5A623]"
-              >
-                Privacy Policy
-              </a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-4 sm:gap-x-7 lg:gap-x-9">
+              {/* Legal links */}
+              <div className="flex flex-wrap items-center gap-4 sm:gap-7">
+                <a
+                  href="/privacy-policy"
+                  className="transition-colors hover:text-[#F5A623]"
+                >
+                  Privacy Policy
+                </a>
 
-              <span
-                className="hidden h-[19px] w-px sm:block"
-                style={{ backgroundColor: GOLD }}
-              />
+                <span
+                  className="hidden h-[19px] w-px sm:block"
+                  style={{ backgroundColor: GOLD }}
+                />
 
+                <a
+                  href="/terms-of-service"
+                  className="transition-colors hover:text-[#F5A623]"
+                >
+                  Terms of Service
+                </a>
+              </div>
+
+              {/* Distinct Webybuild attribution */}
               <a
-                href="/terms-of-service"
-                className="transition-colors hover:text-[#F5A623]"
+                href="https://www.webybuild.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Website by Webybuild"
+                className="group inline-flex items-center gap-2.5 border-l border-white/15 pl-5 transition-colors duration-300 sm:pl-7"
               >
-                Terms of Service
+                <span
+                  aria-hidden="true"
+                  className="h-[7px] w-[7px] rotate-45 rounded-[1px] transition-all duration-300 group-hover:scale-110"
+                  style={{
+                    backgroundColor: GOLD,
+                    boxShadow: "0 0 10px rgba(245,166,35,0.3)",
+                  }}
+                />
+
+                <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-white/45 transition-colors duration-300 group-hover:text-white/65">
+                  Site by
+                </span>
+
+                <span className="font-sans text-[11px] font-bold tracking-[0.01em] text-white transition-colors duration-300 group-hover:text-[#F5A623] sm:text-[13px]">
+                  Webybuild
+                </span>
+
+                <span className="text-[11px] text-[#F5A623]/75 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5A623]">
+                  ↗
+                </span>
               </a>
             </div>
           </div>
         </div>
-
-        {/* Bottom fine rule */}
-        <div className="mt-7 h-px bg-white/[0.07] sm:mt-8" />
       </div>
     </footer>
   );

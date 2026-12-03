@@ -16,7 +16,6 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
     setRetryKey((current) => current + 1);
   };
 
-  // Reset calendar state whenever the modal opens.
   useEffect(() => {
     if (!isOpen) return;
 
@@ -42,36 +41,6 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
-
-  // Disable iframe scrolling.
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const container = embedContainerRef.current;
-    if (!container) return;
-
-    const configureIframe = () => {
-      container.querySelectorAll("iframe").forEach((iframe) => {
-        iframe.setAttribute("scrolling", "no");
-        iframe.style.display = "block";
-        iframe.style.width = "100%";
-        iframe.style.height = "100%";
-        iframe.style.border = "0";
-        iframe.style.overflow = "hidden";
-      });
-    };
-
-    configureIframe();
-
-    const observer = new MutationObserver(configureIframe);
-
-    observer.observe(container, {
-      childList: true,
-      subtree: true,
-    });
-
-    return () => observer.disconnect();
-  }, [isOpen, retryKey]);
 
   // Initialize Cal.com.
   useEffect(() => {
@@ -99,6 +68,13 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
             if (!isActive) return;
 
             clearTimeout(errorTimer);
+
+            // Hide the Cal.com iframe scrollbar.
+            const calendarIframe =
+              embedContainerRef.current?.querySelector("iframe");
+
+            calendarIframe?.setAttribute("scrolling", "no");
+
             setIsLoaded(true);
             setHasError(false);
           },
@@ -143,7 +119,7 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#020914]/85 px-3 py-4 backdrop-blur-sm sm:px-5 sm:py-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#020914]/85 px-3 py-4 backdrop-blur-sm sm:px-5 sm:py-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -151,10 +127,10 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
     >
-      {/* Compact centered modal */}
-      <div className="relative flex h-[min(700px,calc(100dvh-48px))] w-full max-w-[1120px] flex-col overflow-hidden rounded-xl border border-[#F5A623]/25 bg-[#071321] shadow-[0_24px_90px_rgba(0,0,0,0.55)]">
+      {/* Modal, desktop dimensions unchanged */}
+      <div className="relative flex h-[92dvh] max-h-[92dvh] w-full max-w-[960px] flex-col overflow-hidden rounded-xl border border-[#F5A623]/25 bg-[#071321] shadow-[0_24px_90px_rgba(0,0,0,0.55)] sm:h-[90dvh] sm:max-h-[620px]">
         {/* Modal header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-3 sm:px-6 sm:py-3.5">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F5A623] sm:text-[10px]">
               Let&apos;s Connect
@@ -172,21 +148,21 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close consultation calendar"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-xl leading-none text-white/75 transition-colors hover:border-[#F5A623] hover:text-[#F5A623]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-xl leading-none text-white/75 transition-colors hover:border-[#F5A623] hover:text-[#F5A623] cursor-pointer"
           >
             &times;
           </button>
         </div>
 
         {/* Calendar area */}
-        <div className="relative min-h-0 flex-1 overflow-hidden p-3 sm:p-4">
+        <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:overflow-hidden sm:p-4">
           {/* Loading screen */}
           {!isLoaded && !hasError && (
             <div
               className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#071321] px-6 text-center"
               aria-live="polite"
             >
-              <div className="relative mb-7 flex h-14 w-14 shrink-0 items-center justify-center">
+              <div className="relative mb-6 flex h-12 w-12 shrink-0 items-center justify-center">
                 <div className="absolute inset-0 animate-spin rounded-full border-2 border-[#F5A623]/15 border-t-[#F5A623]" />
 
                 <div className="h-2 w-2 rounded-full bg-[#F5A623] shadow-[0_0_15px_rgba(245,166,35,0.8)]" />
@@ -259,9 +235,9 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
           {/* Cal.com embed */}
           <div
             ref={embedContainerRef}
-            className={`absolute inset-3 overflow-hidden sm:inset-4 ${
+            className={`relative h-[720px] w-full overflow-hidden ${
               isLoaded && !hasError ? "opacity-100" : "opacity-0"
-            }`}
+            } sm:absolute sm:inset-4 sm:h-auto sm:w-auto`}
           >
             <Cal
               key={retryKey}
@@ -276,7 +252,7 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
               }}
               config={{
                 layout: "month_view",
-                useSlotsViewOnSmallScreen: "false",
+                useSlotsViewOnSmallScreen: "true",
                 theme: "dark",
               }}
             />

@@ -1,3 +1,5 @@
+"use client";
+
 const GOLD = "#F5A623";
 
 const resourceAreas = [
@@ -64,7 +66,7 @@ export default function ResourcesComingSoon() {
         {/* Introduction */}
         <div className="mt-8 grid gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-14">
           <div>
-            <h2 className="font-heading text-[40px] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[52px] lg:text-[62px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               Insights to Drive
               <br />
               Leadership <span className="text-[#F5A623]">Forward.</span>

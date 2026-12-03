@@ -162,7 +162,7 @@ export default function PhilosophySection() {
             </div>
 
             {/* Heading */}
-            <h2 className="font-heading text-[36px] font-medium leading-[1.12] tracking-[-0.035em] text-[#091B32] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               Beyond Qualified
               <span className="block text-[#F5A623]">Candidates.</span>
             </h2>

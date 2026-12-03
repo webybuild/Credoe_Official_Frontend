@@ -5,29 +5,34 @@ const GOLD = "#F5A623";
 const processSteps = [
   {
     number: "01",
-    title: "Discover",
+    title: "Understand the Challenge",
     description:
-      "We learn about your organization, goals, and talent challenges.",
+      "Critical roles, unclear hiring needs, or leadership gaps? We understand your business, the position, and what success really looks like before starting the search.",
+    outcome: "Clarity before the search",
     icon: "discover",
   },
   {
     number: "02",
-    title: "Strategize",
+    title: "Build the Right Strategy",
     description:
-      "We craft a customized talent strategy tailored to your unique needs.",
+      "Stop wasting time on unsuitable candidates. We create a focused search strategy based on your requirements, company culture, and long-term business goals.",
+    outcome: "A focused talent strategy",
     icon: "strategize",
   },
   {
     number: "03",
-    title: "Deliver",
-    description: "We identify and present top talent that drives real impact.",
+    title: "Find Exceptional Talent",
+    description:
+      "Access carefully identified professionals who bring the right experience, leadership ability, and cultural alignment, not just another résumé.",
+    outcome: "Quality over quantity",
     icon: "deliver",
   },
   {
     number: "04",
-    title: "Support",
+    title: "Support Long-Term Success",
     description:
-      "We partner with you beyond placement to ensure long-term success.",
+      "A successful hire is more than an accepted offer. We stay engaged beyond placement to help create lasting relationships and stronger teams.",
+    outcome: "Partnership beyond placement",
     icon: "support",
   },
 ];
@@ -147,50 +152,96 @@ function ArrowRight() {
   );
 }
 
+function LockIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-3.5 w-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="5" y="10" width="14" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      <path d="m11 15 1 1 2-3" />
+    </svg>
+  );
+}
+
 export default function ProcessSection() {
   return (
     <section
       id="our-process"
-      className="relative overflow-hidden bg-white text-[#07172B]"
+      className="relative isolate overflow-hidden bg-white text-[#07172B]"
     >
-      {/* Subtle decorative details */}
+      {/* Background details */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-40 h-[420px] w-[420px] rounded-full border border-[#F5A623]/10"
+        className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[520px] w-[520px] rounded-full border border-[#F5A623]/[0.10]"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-28 h-[300px] w-[300px] rounded-full border border-[#F5A623]/10"
+        className="pointer-events-none absolute -right-24 -top-24 -z-10 h-[360px] w-[360px] rounded-full border border-[#F5A623]/[0.08]"
       />
 
-      <div className="relative mx-auto max-w-[1450px] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
+      <div className="relative mx-auto max-w-[1450px] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-[84px] xl:px-14">
         {/* Section heading */}
-        <div className="mb-9 flex flex-col justify-between gap-5 sm:mb-11 lg:flex-row lg:items-end lg:gap-12">
-          <div className="max-w-[650px]">
+        <div className="grid grid-cols-1 items-end gap-6 border-b border-[#07172B]/[0.10] pb-8 sm:pb-9 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+          <div className="max-w-[740px]">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-[#F5A623] shadow-[0_0_10px_rgba(245,166,35,0.25)]"
+                className="h-[7px] w-[7px] shrink-0 rotate-45 rounded-[1px] bg-[#F5A623]"
               />
 
-              <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#F5A623] sm:text-xs">
-                Our Proven Approach
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9941E] sm:text-[11px]">
+                A Better Way to Hire
               </p>
             </div>
 
-            <h2 className="mt-4 font-heading text-[34px] font-medium leading-[1.12] tracking-[-0.035em] text-[#07172B] sm:text-[43px] lg:text-[50px]">
-              Strategic Thinking.
+            <h2 className="mt-5 font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
+              The right people.
               <br className="hidden sm:block" />
-              Measurable <span className="text-[#F5A623]">Results.</span>
+              <span className="text-[#F5A623]">The right impact.</span>
             </h2>
 
             <div className="mt-5 h-[2px] w-12 bg-[#F5A623]" />
           </div>
 
-          <p className="max-w-[440px] text-[14px] leading-[1.8] text-[#5D6875] sm:text-[15px] lg:mb-1">
-            Our consultative, data-driven approach ensures we deliver the right
-            talent and solutions aligned with your goals.
+          <div className="max-w-[510px] lg:justify-self-end lg:pb-1">
+            <p className="text-[14px] leading-[1.85] text-[#626E7C] sm:text-[15px]">
+              Hiring the wrong person costs more than time. It affects
+              performance, team morale, and business momentum. Credoe helps
+              organizations find exceptional talent through a thoughtful,
+              relationship-led search process.
+            </p>
+
+            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.13em] text-[#0C1F43]/65">
+              A strategic partner, not just another recruiter.
+            </p>
+          </div>
+        </div>
+
+        {/* Client challenges */}
+        <div className="mb-5 mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-10">
+          <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D9941E]">
+            Built around your challenges
+          </span>
+
+          <span className="hidden h-px w-8 bg-[#F5A623]/60 sm:block" />
+
+          <p className="text-[11px] text-[#68727E] sm:text-[12px]">
+            Hard-to-fill roles
+            <span className="mx-2 text-[#F5A623]">•</span>
+            Hiring delays
+            <span className="mx-2 text-[#F5A623]">•</span>
+            Leadership gaps
+            <span className="mx-2 text-[#F5A623]">•</span>
+            Poor culture fit
           </p>
         </div>
 
@@ -199,86 +250,97 @@ export default function ProcessSection() {
           {processSteps.map((step) => (
             <article
               key={step.number}
-              className="group relative min-w-0 rounded-xl border border-[#E5E5E5] bg-white p-5 shadow-[0_8px_28px_rgba(7,23,43,0.055)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F5A623]/60 hover:shadow-[0_15px_38px_rgba(7,23,43,0.10)] sm:p-6 lg:p-5 xl:p-6"
+              className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-[0_6px_24px_rgba(7,23,43,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F5A623]/60 hover:shadow-[0_16px_35px_rgba(7,23,43,0.08)] sm:p-6 lg:p-5 xl:p-6"
             >
-              {/* Card top row */}
-              <div className="flex items-start justify-between">
-                <div className="flex h-[62px] w-[62px] items-center justify-center rounded-full bg-[#F5A623]/10 text-[#F5A623] transition-colors duration-300 group-hover:bg-[#F5A623]/20">
+              {/* Card top */}
+              <div className="flex items-center justify-between">
+                <div className="flex h-[58px] w-[58px] items-center justify-center rounded-full border border-[#F5A623]/20 bg-[#F5A623]/[0.08] text-[#D9941E] transition-colors duration-300 group-hover:border-[#F5A623]/50 group-hover:bg-[#F5A623]/[0.14]">
                   <ProcessIcon type={step.icon} />
                 </div>
 
-                <span className="font-heading text-[27px] font-medium leading-none text-[#F5A623]/35 transition-colors duration-300 group-hover:text-[#F5A623]">
+                <span className="font-heading text-[26px] font-medium leading-none text-[#F5A623]/45 transition-colors duration-300 group-hover:text-[#F5A623]">
                   {step.number}
                 </span>
               </div>
 
               {/* Card content */}
-              <div className="mt-6">
-                <h3 className="font-heading text-[22px] font-semibold tracking-[-0.02em] text-[#07172B] sm:text-[23px]">
+              <div className="mt-6 flex flex-1 flex-col">
+                <h3 className="min-h-[52px] font-heading text-[21px] font-semibold leading-[1.25] tracking-[-0.025em] text-[#07172B] sm:text-[22px]">
                   {step.title}
                 </h3>
 
-                <div className="mt-3 h-[2px] w-8 bg-[#F5A623] transition-all duration-300 group-hover:w-12" />
+                <div className="mt-3 h-[2px] w-9 bg-[#F5A623] transition-all duration-300 group-hover:w-14" />
 
-                <p className="mt-4 max-w-[280px] text-[13px] leading-[1.8] text-[#68727E] sm:text-[14px]">
+                <p className="mt-4 flex-1 text-[12px] leading-[1.85] text-[#68727E] sm:text-[13px]">
                   {step.description}
                 </p>
+
+                {/* Outcome */}
+                <div className="mt-5 border-t border-[#07172B]/[0.08] pt-4">
+                  <p className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.12em] text-[#0C1F43]/75">
+                    <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#F5A623]" />
+                    {step.outcome}
+                  </p>
+                </div>
               </div>
 
-              {/* Subtle bottom accent */}
-              <div className="absolute bottom-0 left-5 right-5 h-px bg-gradient-to-r from-transparent via-[#F5A623]/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:left-6 sm:right-6" />
+              {/* Bottom accent */}
+              <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#F5A623] transition-all duration-300 group-hover:w-full" />
             </article>
           ))}
         </div>
 
-        {/* Compact call to action */}
-        <div className="mt-7 flex flex-col gap-5 rounded-xl border border-[#E5E5E5] bg-white px-5 py-6 shadow-[0_8px_28px_rgba(7,23,43,0.045)] sm:px-7 lg:mt-8 lg:flex-row lg:items-center lg:justify-between lg:px-9 lg:py-6">
-          <div className="flex items-center gap-4 sm:gap-5">
-            <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full border border-[#F5A623]/50 bg-white text-[#F5A623] sm:h-[62px] sm:w-[62px]">
-              <GrowthIcon />
+        {/* Closing CTA */}
+        <div className="relative mt-7 overflow-hidden rounded-xl bg-[#07172B] px-5 py-7 shadow-[0_14px_38px_rgba(7,23,43,0.12)] sm:px-7 lg:mt-9 lg:px-9 lg:py-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-36 h-[320px] w-[320px] rounded-full border border-white/[0.07]"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-28 h-[230px] w-[230px] rounded-full border border-[#F5A623]/[0.12]"
+          />
+
+          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex items-start gap-4 sm:items-center sm:gap-5">
+              <div className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full border border-[#F5A623]/40 bg-white/[0.04] text-[#F5A623] sm:h-[62px] sm:w-[62px]">
+                <GrowthIcon />
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#F5A623]">
+                  Your next great hire starts here
+                </p>
+
+                <h3 className="mt-2 font-heading text-[21px] font-medium leading-tight tracking-[-0.025em] text-white sm:text-[25px] lg:text-[27px]">
+                  Ready to solve your talent challenges?
+                </h3>
+
+                <p className="mt-2 max-w-[600px] text-[12px] leading-[1.75] text-white/55 sm:text-[13px]">
+                  Let’s discuss the people your business needs to move forward
+                  with confidence.
+                </p>
+              </div>
             </div>
 
-            <div>
-              <h3 className="font-heading text-[20px] font-medium leading-tight tracking-[-0.02em] text-[#07172B] sm:text-[23px]">
-                Let’s Build What’s Next Together.
-              </h3>
+            <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+              <a
+                href="/contact"
+                className="group inline-flex min-h-[50px] w-full items-center justify-start gap-4 rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] px-5 text-[11px] font-bold uppercase tracking-[0.11em] text-[#071426] shadow-[0_8px_24px_rgba(245,166,35,0.16)] transition-all duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] hover:shadow-[0_12px_30px_rgba(245,166,35,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07172B] sm:w-auto sm:min-w-[190px]"
+              >
+                <span>Let’s Connect</span>
 
-              <p className="mt-1.5 max-w-[580px] text-[12px] leading-[1.7] text-[#68727E] sm:text-[13px]">
-                Partner with Credoe Talent Solutions to transform your talent
-                strategy into a competitive advantage.
+                <span className="transition-transform duration-300 group-hover:translate-x-1">
+                  <ArrowRight />
+                </span>
+              </a>
+
+              <p className="flex items-center gap-1.5 text-[10px] text-white/45">
+                <LockIcon />
+                Your information is always confidential.
               </p>
             </div>
-          </div>
-
-          <div className="flex shrink-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4 lg:flex-col lg:items-end">
-            <a
-              href="/contact"
-              className="cta-button group inline-flex min-h-[48px] w-full items-center justify-between gap-6 rounded-md bg-[#07172B] px-5 text-[12px] font-bold uppercase tracking-[0.09em] text-white transition-colors duration-300 hover:bg-[#F5A623] hover:text-[#07172B] sm:w-auto"
-            >
-              <span>Let’s Connect</span>
-
-              <span className="transition-transform duration-300 group-hover:translate-x-1">
-                <ArrowRight />
-              </span>
-            </a>
-
-            <p className="flex items-center gap-1.5 text-[11px] text-[#737C85]">
-              <svg
-                viewBox="0 0 24 24"
-                className="h-3.5 w-3.5 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="5" y="10" width="14" height="11" rx="2" />
-                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                <path d="m11 15 1 1 2-3" />
-              </svg>
-              Your information is always confidential.
-            </p>
           </div>
         </div>
       </div>

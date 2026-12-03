@@ -1,5 +1,6 @@
 import ClientSuccessSection from "@/components/home/ClientSuccessSection";
 import ContactCTASection from "@/components/home/ContactCTASection";
+import FAQSection from "@/components/home/FAQSection";
 import HeroSection from "@/components/home/HeroSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import ResourcesComingSoon from "@/components/home/ResourcesComingSoon";
@@ -15,6 +16,7 @@ export default function Home() {
       <ProcessSection />
       {/* <ResourcesSection /> */}
       <ResourcesComingSoon />
+      <FAQSection />
       <ContactCTASection />
     </main>
   );

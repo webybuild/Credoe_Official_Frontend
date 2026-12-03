@@ -9,27 +9,19 @@ export const metadata = {
 export default function ScheduleConsultationPage() {
   return (
     <main className="min-h-screen bg-[#050A18]">
-      {/* Page Heading */}
-      <section className="px-6 pb-10 pt-36 text-center sm:pb-14 sm:pt-40">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A623]">
-          Let's Start a Conversation
-        </p>
-
-        <h1 className="font-heading text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
-          Schedule a Consultation
+      {/* Compact Page Heading */}
+      <section className="px-5 pb-5 pt-24 text-center sm:px-6 sm:pb-7 sm:pt-28 lg:pt-28">
+        <h1 className="font-heading text-[30px] font-medium leading-tight tracking-[-0.025em] text-white sm:text-[38px] lg:text-[42px]">
+          Schedule a <span className="text-[#F5A623]">Consultation</span>
         </h1>
 
-        <div className="mx-auto mt-6 h-px w-20 bg-[#F5A623]" />
-
-        <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-gray-300 sm:text-base">
-          Every great partnership begins with a conversation. Schedule a
-          confidential consultation with our team to discuss your leadership,
-          talent acquisition, or career goals.
+        <p className="mx-auto mt-3 max-w-xl text-[13px] leading-6 text-gray-300 sm:text-[15px]">
+          Book a confidential conversation with our team.
         </p>
       </section>
 
       {/* Cal.com Booking Calendar */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-3 pb-10 sm:px-6 sm:pb-14 lg:px-8">
         <BookingCalendar />
       </section>
     </main>

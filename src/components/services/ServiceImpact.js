@@ -124,7 +124,7 @@ export default function ServiceImpact({
             </div>
 
             {/* Main heading */}
-            <h2 className="max-w-[620px] font-heading text-[clamp(34px,8vw,39px)] font-medium leading-[1.08] tracking-[-0.035em] sm:text-[48px] lg:text-[55px]">
+            <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               {title}
 
               <span className="mt-1 block" style={{ color: GOLD }}>
