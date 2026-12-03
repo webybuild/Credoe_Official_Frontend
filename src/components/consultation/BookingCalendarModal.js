@@ -42,6 +42,39 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
+  // Match the working BookingCalendar iframe behavior.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const container = embedContainerRef.current;
+
+    if (!container) return;
+
+    const disableIframeScrolling = () => {
+      const iframes = container.querySelectorAll("iframe");
+
+      iframes.forEach((iframe) => {
+        iframe.setAttribute("scrolling", "no");
+        iframe.style.overflow = "hidden";
+      });
+    };
+
+    disableIframeScrolling();
+
+    const observer = new MutationObserver(() => {
+      disableIframeScrolling();
+    });
+
+    observer.observe(container, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isOpen, retryKey]);
+
   // Initialize Cal.com.
   useEffect(() => {
     if (!isOpen) return;
@@ -68,22 +101,6 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
             if (!isActive) return;
 
             clearTimeout(errorTimer);
-
-            const calendarIframe =
-              embedContainerRef.current?.querySelector("iframe");
-
-            // Preserve desktop scrollbar behavior.
-            // Allow iframe scrolling on mobile to prevent clipped content.
-            const isMobile = window.matchMedia("(max-width: 639px)").matches;
-
-            calendarIframe?.setAttribute("scrolling", isMobile ? "yes" : "no");
-
-            if (calendarIframe) {
-              calendarIframe.style.display = "block";
-              calendarIframe.style.width = "100%";
-              calendarIframe.style.height = "100%";
-            }
-
             setIsLoaded(true);
             setHasError(false);
           },
@@ -128,7 +145,7 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#020914]/85 px-0 py-0 backdrop-blur-sm sm:px-5 sm:py-5"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#020914]/85 px-3 py-4 backdrop-blur-sm sm:px-5 sm:py-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -136,8 +153,8 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
     >
-      {/* Modal, mobile full viewport, desktop dimensions unchanged */}
-      <div className="relative flex h-[100dvh] max-h-[100dvh] w-full max-w-[960px] flex-col overflow-hidden rounded-none border border-[#F5A623]/25 bg-[#071321] shadow-[0_24px_90px_rgba(0,0,0,0.55)] sm:h-[90dvh] sm:max-h-[620px] sm:rounded-xl">
+      {/* Modal, original desktop dimensions preserved */}
+      <div className="relative flex h-[92dvh] max-h-[92dvh] w-full max-w-[960px] flex-col overflow-hidden rounded-xl border border-[#F5A623]/25 bg-[#071321] shadow-[0_24px_90px_rgba(0,0,0,0.55)] sm:h-[90dvh] sm:max-h-[620px]">
         {/* Modal header */}
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
           <div>
@@ -241,10 +258,10 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
             </div>
           )}
 
-          {/* Cal.com embed */}
+          {/* Cal.com React embed */}
           <div
             ref={embedContainerRef}
-            className={`relative h-[1000px] w-full overflow-hidden ${
+            className={`w-full overflow-hidden transition-opacity duration-500 ${
               isLoaded && !hasError ? "opacity-100" : "opacity-0"
             } sm:absolute sm:inset-4 sm:h-auto sm:w-auto`}
           >
@@ -256,12 +273,11 @@ export default function BookingCalendarModal({ isOpen, onClose }) {
               style={{
                 width: "100%",
                 height: "100%",
-                minHeight: "0",
                 overflow: "hidden",
               }}
               config={{
                 layout: "month_view",
-                useSlotsViewOnSmallScreen: "true",
+                useSlotsViewOnSmallScreen: "false",
                 theme: "dark",
               }}
             />
