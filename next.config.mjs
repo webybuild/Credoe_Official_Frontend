@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   turbopack: {
     rules: {
       "*.css": {
@@ -8,6 +7,22 @@ const nextConfig = {
         as: "*.css",
       },
     },
+  },
+
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "credoetalent.com",
+          },
+        ],
+        destination: "https://www.credoetalent.com/:path*",
+        permanent: true,
+      },
+    ];
   },
 };
 

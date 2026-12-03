@@ -6,7 +6,7 @@ const industries = [
   "Manufacturing",
   "Technology",
   "Healthcare",
-  "Financial Services",
+  "Finance",
   "Professional Services",
 ];
 
