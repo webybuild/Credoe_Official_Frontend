@@ -324,10 +324,10 @@ export default function ProcessSection() {
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+            <div className="flex w-full shrink-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-center lg:flex-col lg:items-end">
               <a
                 href="/contact"
-                className="group inline-flex min-h-[50px] w-full items-center justify-start gap-4 rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] px-5 text-[11px] font-bold uppercase tracking-[0.11em] text-[#071426] shadow-[0_8px_24px_rgba(245,166,35,0.16)] transition-all duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] hover:shadow-[0_12px_30px_rgba(245,166,35,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07172B] sm:w-auto sm:min-w-[190px]"
+                className="group inline-flex min-h-[50px] w-full items-center justify-center gap-3 rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] px-5 text-[11px] font-bold uppercase tracking-[0.11em] text-[#071426] shadow-[0_8px_24px_rgba(245,166,35,0.16)] transition-all duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] hover:shadow-[0_12px_30px_rgba(245,166,35,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07172B] sm:w-auto sm:min-w-[190px]"
               >
                 <span>Let’s Connect</span>
 
