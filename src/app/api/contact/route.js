@@ -56,7 +56,7 @@ function cleanText(value, maxLength) {
 
 export async function POST(request) {
   try {
-    // Validate request origin
+    // 1. Validate request origin
     const origin = request.headers.get("origin");
 
     if (origin) {
@@ -86,7 +86,7 @@ export async function POST(request) {
       }
     }
 
-    // Rate limiting
+    // 2. Rate limiting
     const ip = getClientIp(request);
 
     if (isRateLimited(ip)) {
@@ -99,34 +99,19 @@ export async function POST(request) {
       );
     }
 
+    // 3. Read form data
     const data = await request.json();
 
-    // Honeypot spam protection
+    // 4. Honeypot spam protection
+    // Real visitors should leave this hidden field empty.
     if (data.website) {
       return NextResponse.json({
         success: true,
+        message: "Thank you. Your message has been received.",
       });
     }
 
-    // Submission time validation
-    const submittedAt = Number(data.submittedAt);
-    const elapsed = Date.now() - submittedAt;
-
-    if (
-      !Number.isFinite(submittedAt) ||
-      submittedAt <= 0 ||
-      elapsed < 3000 ||
-      elapsed > 2 * 60 * 60 * 1000
-    ) {
-      return NextResponse.json(
-        {
-          message: "Please refresh the page and try again.",
-        },
-        { status: 400 },
-      );
-    }
-
-    // Sanitize form data
+    // 5. Sanitize form data
     const fullName = cleanText(data.fullName, 120);
     const email = cleanText(data.email, 254).toLowerCase();
     const company = cleanText(data.company, 150);
@@ -136,7 +121,7 @@ export async function POST(request) {
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // Validate required fields
+    // 6. Validate required fields
     if (
       !fullName ||
       !emailPattern.test(email) ||
@@ -152,7 +137,7 @@ export async function POST(request) {
       );
     }
 
-    // Check Resend API key
+    // 7. Check Resend API key
     const apiKey = process.env.RESEND_API_KEY;
 
     if (!apiKey) {
@@ -166,10 +151,9 @@ export async function POST(request) {
       );
     }
 
-    // Initialize Resend
     const resend = new Resend(apiKey);
 
-    // 1. Send website inquiry to Andre
+    // 8. Send the website inquiry to Andre
     const { data: emailData, error } = await resend.emails.send({
       from: "Credoe Website <contact@credoetalent.com>",
       to: ["adyer@credoetalent.com"],
@@ -190,7 +174,6 @@ export async function POST(request) {
       ].join("\n"),
     });
 
-    // Stop if the main inquiry email fails
     if (error) {
       console.error("Resend inquiry email error:", error);
 
@@ -202,7 +185,7 @@ export async function POST(request) {
       );
     }
 
-    // 2. Send automatic confirmation email to the visitor
+    // 9. Send confirmation email to the visitor
     const { data: confirmationData, error: confirmationError } =
       await resend.emails.send({
         from: "Credoe Talent <contact@credoetalent.com>",
@@ -226,12 +209,12 @@ export async function POST(request) {
         ].join("\n"),
       });
 
-    // Log confirmation email errors without failing the original submission
+    // 10. Log confirmation errors without losing the original inquiry
     if (confirmationError) {
       console.error("Visitor confirmation email error:", confirmationError);
     }
 
-    // Confirm successful inquiry submission
+    // 11. Return submission status
     return NextResponse.json({
       success: true,
       message: confirmationError
