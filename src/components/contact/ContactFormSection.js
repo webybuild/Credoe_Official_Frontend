@@ -1,10 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const GOLD = "#F5A623";
-const NAVY = "#071523";
-const HEADING = "#0C1A32";
+const HEADING = "#0C1F43";
 
 const contactDetails = [
   {
@@ -37,9 +36,11 @@ function SectionEyebrow({ children }) {
   return (
     <div className="mb-4 flex items-center justify-center gap-4">
       <span className="h-px w-7 shrink-0 bg-[#F5A623]" />
+
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#17243A]">
         {children}
       </p>
+
       <span className="h-px w-7 shrink-0 bg-[#F5A623]" />
     </div>
   );
@@ -101,11 +102,8 @@ function ContactInformation() {
       <ContactRings />
 
       <div className="relative z-10">
-        <h3
-          className="font-heading text-3xl font-semibold leading-tight sm:text-4xl"
-          style={{ color: "#FFFFFF" }}
-        >
-          Let&apos;s <span style={{ color: GOLD }}>Connect.</span>
+        <h3 className="font-heading text-3xl font-semibold leading-tight text-white sm:text-4xl">
+          Let's <span className="text-[#F5A623]">Connect.</span>
         </h3>
 
         <p className="mt-4 max-w-[350px] text-sm leading-[1.8] text-white/80 sm:text-[15px]">
@@ -117,18 +115,12 @@ function ContactInformation() {
         <div className="mt-8 space-y-7 sm:mt-9">
           {contactDetails.map((detail) => (
             <div key={detail.title} className="flex items-start gap-4">
-              <div
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border"
-                style={{ borderColor: GOLD, color: GOLD }}
-              >
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F5A623] text-[#F5A623]">
                 <ContactDetailIcon type={detail.icon} />
               </div>
 
               <div className="min-w-0 flex-1 pt-1">
-                <h4
-                  className="font-heading text-base font-semibold sm:text-lg"
-                  style={{ color: "#FFFFFF" }}
-                >
+                <h4 className="font-heading text-base font-semibold text-white sm:text-lg">
                   {detail.title}
                 </h4>
 
@@ -185,6 +177,7 @@ function InquiryDropdown({ value, onChange }) {
         <option value="" disabled>
           Select an option
         </option>
+
         <option value="Executive Search">Executive Search</option>
         <option value="Leadership Advisory">Leadership Advisory</option>
         <option value="Leadership Recruiting">Leadership Recruiting</option>
@@ -194,10 +187,9 @@ function InquiryDropdown({ value, onChange }) {
         <option value="General Inquiry">General Inquiry</option>
       </select>
 
-      {/* Custom arrow, consistently aligned at the right */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-center text-[#17243A]"
+        className="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-center text-[#F5A623]"
       >
         <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4">
           <path
@@ -213,6 +205,27 @@ function InquiryDropdown({ value, onChange }) {
   );
 }
 
+function ButtonArrow() {
+  return (
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#071426]/40 transition-all duration-300 group-hover:border-[#071426] group-hover:bg-[#071426] group-hover:text-[#F5A623]">
+      <svg
+        viewBox="0 0 20 20"
+        fill="none"
+        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 10h12M10 4l6 6-6 6"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export default function ContactFormSection() {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -224,9 +237,18 @@ export default function ContactFormSection() {
   });
 
   const [status, setStatus] = useState("");
+  const [statusType, setStatusType] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Start the spam-protection timer on the visitor's first interaction.
+  const formStartedAt = useRef(null);
 
   function handleChange(event) {
     const { name, value, checked, type } = event.target;
+
+    if (formStartedAt.current === null) {
+      formStartedAt.current = Date.now();
+    }
 
     setFormData((current) => ({
       ...current,
@@ -234,65 +256,94 @@ export default function ContactFormSection() {
     }));
 
     setStatus("");
+    setStatusType("");
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    const subject = encodeURIComponent(`Website inquiry: ${formData.inquiry}`);
+    if (isSubmitting) return;
 
-    const body = encodeURIComponent(
-      [
-        `Name: ${formData.fullName}`,
-        `Work email: ${formData.email}`,
-        `Company: ${formData.company || "Not provided"}`,
-        `Inquiry type: ${formData.inquiry}`,
-        "",
-        "Message:",
-        formData.message,
-      ].join("\n"),
-    );
+    setIsSubmitting(true);
+    setStatus("");
+    setStatusType("");
 
-    setStatus(
-      "Your email application should open with your message prepared. Send the email to complete your inquiry.",
-    );
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          website: event.currentTarget.website.value,
+          submittedAt: formStartedAt.current,
+        }),
+      });
 
-    window.location.href = `mailto:adyer@credoetalent.com?subject=${subject}&body=${body}`;
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "We couldn't send your message. Please try again.",
+        );
+      }
+
+      const successMessage = result.emailId
+        ? `${result.message} Reference ID: ${result.emailId}`
+        : result.message || "Your message has been sent successfully.";
+
+      setStatus(successMessage);
+      setStatusType("success");
+
+      setFormData({
+        fullName: "",
+        email: "",
+        company: "",
+        inquiry: "",
+        message: "",
+        consent: false,
+      });
+
+      // Reset the timer for the next submission.
+      formStartedAt.current = null;
+    } catch (error) {
+      setStatus(
+        error.message ||
+          "Something went wrong. Please try again or email us directly.",
+      );
+
+      setStatusType("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <section
       id="contact-form"
-      className="bg-[#ffffff] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
+      className="bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20"
     >
       <div className="mx-auto max-w-[1200px]">
-        {/* Section heading */}
         <header className="mx-auto mb-9 max-w-[760px] text-center sm:mb-12">
           <SectionEyebrow>Get in Touch</SectionEyebrow>
 
-          <h2
-            className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-5xl"
-            style={{ color: HEADING }}
-          >
-            How Can We <span style={{ color: GOLD }}>Help?</span>
+          <h2 className="font-heading text-[36px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#0C1F43] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
+            How Can We <span className="text-[#F5A623]">Help?</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-[700px] text-sm leading-6 text-[#536176] sm:text-base sm:leading-7">
-            Whether you&apos;re building a leadership team, exploring a search,
-            or simply want to learn more about our approach, we&apos;d love to
-            hear from you.
+            Whether you're building a leadership team, exploring a search, or
+            simply want to learn more about our approach, we'd love to hear from
+            you.
           </p>
         </header>
 
-        {/* Contact details and form */}
         <div className="grid items-stretch gap-6 lg:grid-cols-[0.96fr_1.04fr] lg:gap-7">
           <ContactInformation />
 
           <div className="rounded-lg border border-[#DDE2E8] bg-white p-6 sm:p-8 lg:p-7 xl:p-8">
-            <h3
-              className="font-heading text-2xl font-semibold leading-tight sm:text-3xl"
-              style={{ color: HEADING }}
-            >
+            <h3 className="font-heading text-2xl font-semibold leading-tight text-[#0C1F43] sm:text-3xl">
               Send Us a Message
             </h3>
 
@@ -302,6 +353,22 @@ export default function ContactFormSection() {
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              {/* Spam protection honeypot, hidden from real visitors */}
+              <div
+                className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+                aria-hidden="true"
+              >
+                <label htmlFor="website">Leave this field empty</label>
+
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label="Full Name" name="fullName" required>
                   <input
@@ -310,6 +377,7 @@ export default function ContactFormSection() {
                     type="text"
                     autoComplete="name"
                     required
+                    maxLength={120}
                     value={formData.fullName}
                     onChange={handleChange}
                     placeholder="Your full name"
@@ -324,6 +392,7 @@ export default function ContactFormSection() {
                     type="email"
                     autoComplete="email"
                     required
+                    maxLength={254}
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@company.com"
@@ -338,6 +407,7 @@ export default function ContactFormSection() {
                   name="company"
                   type="text"
                   autoComplete="organization"
+                  maxLength={150}
                   value={formData.company}
                   onChange={handleChange}
                   placeholder="Your company name"
@@ -358,6 +428,8 @@ export default function ContactFormSection() {
                   name="message"
                   rows={3}
                   required
+                  minLength={10}
+                  maxLength={5000}
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us more about your goals..."
@@ -376,26 +448,37 @@ export default function ContactFormSection() {
                 />
 
                 <span>
-                  I agree to be contacted about Credoe&apos;s services and
-                  insights. You can unsubscribe at any time.
+                  I agree to be contacted about Credoe's services and insights.
+                  You can unsubscribe at any time.
                 </span>
               </label>
 
               <button
                 type="submit"
-                className="flex min-h-[46px] w-full items-center justify-center gap-3 rounded-md px-5 py-3 text-xs font-bold text-[#07111E] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2"
-                style={{ backgroundColor: GOLD }}
+                disabled={isSubmitting}
+                className="group relative inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-md border border-[#FFD078]/60 bg-gradient-to-b from-[#FFBB42] to-[#F5A623] px-6 text-[11px] font-bold uppercase tracking-[0.12em] text-[#071426] shadow-[0_8px_28px_rgba(245,166,35,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all duration-300 hover:border-[#FFE0A3] hover:from-[#FFD078] hover:to-[#F5A623] hover:shadow-[0_12px_34px_rgba(245,166,35,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5A623] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                SEND MESSAGE
-                <span aria-hidden="true" className="text-base">
-                  →
-                </span>
+                <span>{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
+
+                {!isSubmitting && <ButtonArrow />}
+
+                {isSubmitting && (
+                  <span
+                    className="h-4 w-4 animate-spin rounded-full border-2 border-[#071426]/30 border-t-[#071426]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
 
               {status && (
                 <p
                   role="status"
-                  className="rounded-md bg-[#FFF7E6] p-3 text-xs leading-5 text-[#594017]"
+                  aria-live="polite"
+                  className={`break-words rounded-md p-3 text-xs leading-5 ${
+                    statusType === "success"
+                      ? "bg-[#ECFDF3] text-[#166534]"
+                      : "bg-[#FEF2F2] text-[#991B1B]"
+                  }`}
                 >
                   {status}
                 </p>
