@@ -413,7 +413,7 @@ export default function SiteFooter() {
                 <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-white/45 transition-colors duration-300 group-hover:text-white/65">
                   Site by
                 </span>
-                <span className="font-sans text-[12px] font-bold tracking-[0.01em] text-white transition-colors duration-300 group-hover:text-[#F5A623] sm:text-[13px]">
+                <span className="font-sans text-[12px] font-bold tracking-[0.01em] text-white transition-colors duration-300 group-hover:text-[#F5A623] sm:text-[13px] -mt-0.5">
                   Webybuild
                 </span>
                 <span className="text-[11px] text-[#F5A623]/75 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5A623]">
